@@ -1,10 +1,9 @@
 import requests
 from .logger import logger
 
-def collect_data():
-
+def collect_data(lat=33.380806, long=-7.568556):
     #Get URL
-    url = "https://api.open-meteo.com/v1/forecast?latitude=33.380806&longitude=-7.568556&hourly=temperature_2m,relative_humidity_2m"
+    url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={long}&hourly=temperature_2m,relative_humidity_2m"
     
     try:
 

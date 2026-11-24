@@ -5,10 +5,17 @@ from src.api_data_collector.logger import logger
 
 
 def main():
-    logger.info("Weather pipeline started")
 
-    #Collecting Data
-    collected_data = collector.collect_data()
+   
+    user_input = input("Enter latitude, longitude (Press Entrer for Nouacer Weather):").strip()
+    if user_input: 
+        lat_user, long_user = user_input.split(",")
+        collected_data = collector.collect_data(float(lat_user), float(long_user))
+        logger.info("Collecting from Your URL")
+
+    else:
+        logger.info("Collecting from Default URL")
+        collected_data = collector.collect_data()
 
     if collected_data is None:
         logger.warning("Problem happened! Please check your internet, Or Your API !")
